@@ -1,0 +1,6 @@
+.vscode
+.task
+node_modules/
+build/
+docs/*.html
+.tp-release-comment

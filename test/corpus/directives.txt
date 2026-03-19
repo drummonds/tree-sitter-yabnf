@@ -1,0 +1,151 @@
+===
+Grammar directive
+===
+
+; @grammar "json"
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_string)))
+
+===
+Word directive
+===
+
+; @word "identifier"
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_string)))
+
+===
+Extras directive
+===
+
+; @extras (ws / comment)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename))))
+        (concatenation
+          (repetition
+            (element
+              (rulename))))))))
+
+===
+Inline directive
+===
+
+; @inline (_semicolon)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename))))))))
+
+===
+Conflicts directive
+===
+
+; @conflicts (call-expression member-expression)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename)))
+          (repetition
+            (element
+              (rulename))))))))
+
+===
+Externals directive
+===
+
+; @externals (_ternary-qmark / _template-chars)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename))))
+        (concatenation
+          (repetition
+            (element
+              (rulename))))))))
+
+===
+Supertypes directive
+===
+
+; @supertypes (expression / statement)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename))))
+        (concatenation
+          (repetition
+            (element
+              (rulename))))))))
+
+===
+Precedences directive
+===
+
+; @precedences (member call)
+
+---
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_list
+      (alternation
+        (concatenation
+          (repetition
+            (element
+              (rulename)))
+          (repetition
+            (element
+              (rulename))))))))

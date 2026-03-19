@@ -1,0 +1,24 @@
+{
+  "name": "tree-sitter-yabnf",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for YABNF (ABNF + tree-sitter annotations)",
+  "main": "bindings/node",
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/hum3/tree-sitter-yabnf.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "yabnf",
+    "abnf",
+    "rfc5234"
+  ],
+  "dependencies": {
+    "nan": "^2.18.0"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.7"
+  }
+}
