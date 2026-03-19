@@ -1,0 +1,30 @@
+{
+  "grammars": [
+    {
+      "name": "yabnf",
+      "camelcase": "Yabnf",
+      "scope": "source.yabnf",
+      "path": ".",
+      "file-types": [
+        "yabnf"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for YABNF (ABNF + tree-sitter annotations)",
+    "links": {
+      "repository": "https://codeberg.org/hum3/tree-sitter-yabnf.git"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

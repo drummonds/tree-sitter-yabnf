@@ -1,0 +1,273 @@
+===
+Prec annotation
+===
+
+expr = @prec(1) term
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (prec_annotation
+                (prec_name)
+                (prec_value)
+                (element
+                  (rulename))))))))))
+
+===
+Prec-left annotation
+===
+
+add = @prec-left(2) a %s"+" b
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (prec_annotation
+                (prec_name)
+                (prec_value)
+                (element
+                  (rulename))))))
+        (repetition
+          (element
+            (char_val)))
+        (repetition
+          (element
+            (rulename)))))))
+
+===
+Prec-right annotation
+===
+
+assign = @prec-right(1) a %s"=" b
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (prec_annotation
+                (prec_name)
+                (prec_value)
+                (element
+                  (rulename))))))
+        (repetition
+          (element
+            (char_val)))
+        (repetition
+          (element
+            (rulename)))))))
+
+===
+Prec-dynamic annotation
+===
+
+expr = @prec-dynamic(-1) term
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (prec_annotation
+                (prec_name)
+                (prec_value)
+                (element
+                  (rulename))))))))))
+
+===
+Prec with named string value
+===
+
+expr = @prec-left(logical_and) a %s"&&" b
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (prec_annotation
+                (prec_name)
+                (prec_value)
+                (element
+                  (rulename))))))
+        (repetition
+          (element
+            (char_val)))
+        (repetition
+          (element
+            (rulename)))))))
+
+===
+Field annotation
+===
+
+pair = @field(key) string
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (field_annotation
+                (field_name)
+                (element
+                  (rulename))))))))))
+
+===
+Alias annotation
+===
+
+op = @alias(operator) %s"+"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (alias_annotation
+                (alias_name)
+                (element
+                  (char_val))))))))))
+
+===
+Named alias annotation
+===
+
+id = @alias(~statement-id) identifier
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (alias_annotation
+                (alias_name)
+                (element
+                  (rulename))))))))))
+
+===
+Token annotation
+===
+
+line-comment = @token(%s"//" @pattern(".*"))
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (token_annotation
+                (alternation
+                  (concatenation
+                    (repetition
+                      (element
+                        (char_val)))
+                    (repetition
+                      (element
+                        (annotation
+                          (pattern_annotation
+                            (pattern_value)))))))))))))))
+
+===
+Immediate-token annotation
+===
+
+string-content = @immediate-token(@pattern("[^\\\\]+"))
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (immediate_token_annotation
+                (alternation
+                  (concatenation
+                    (repetition
+                      (element
+                        (annotation
+                          (pattern_annotation
+                            (pattern_value)))))))))))))))
+
+===
+Pattern annotation
+===
+
+ws = @pattern("\\s+")
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (pattern_annotation
+                (pattern_value)))))))))

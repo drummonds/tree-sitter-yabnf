@@ -1,0 +1,53 @@
+===
+Underscore rule name
+===
+
+_hidden = "value"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+Rule name with underscore
+===
+
+some_rule = "value"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+Leading underscore with mixed chars
+===
+
+_my-rule_2 = ALPHA
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (core_rulename)))))))

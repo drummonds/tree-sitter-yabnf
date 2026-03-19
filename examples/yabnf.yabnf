@@ -1,0 +1,58 @@
+; YABNF showcase — demonstrates all YABNF extensions
+; This file is valid YABNF (superset of ABNF)
+
+; --- Grammar-level directives ---
+; @grammar "example"
+; @word "identifier"
+; @extras (_ws / comment)
+; @inline (_semicolon)
+; @conflicts (call-expression member-expression)
+; @externals (_ternary-qmark / _template-chars)
+; @supertypes (expression / statement / declaration)
+; @precedences (member call binary)
+
+; --- Standard ABNF rules (still valid) ---
+program = *statement
+
+statement = expression-statement / declaration
+
+expression-statement = expression %s";"
+
+; --- Rules with underscore names (hidden in tree-sitter) ---
+_ws = @pattern("\\s+")
+_semicolon = %s";"
+
+; --- Annotations: precedence ---
+binary-expression = @prec-left(2) expression %s"+" expression
+  / @prec-left(1) expression %s"*" expression
+
+assignment = @prec-right(1) @field(left) identifier %s"=" @field(right) expression
+
+dynamic-expr = @prec-dynamic(-1) expression
+
+; --- Annotations: fields ---
+pair = @field(key) string %s":" @field(value) expression
+
+; --- Annotations: alias ---
+plus-op = @alias(operator) %s"+"
+
+named-ref = @alias(~statement-id) identifier
+
+; --- Annotations: token / immediate-token ---
+line-comment = @token(%s"//" @pattern(".*"))
+
+string-content = @immediate-token(@pattern("[^\\\\]+"))
+
+; --- Annotations: pattern ---
+identifier = @pattern("[a-zA-Z_][a-zA-Z0-9_]*")
+
+number = @pattern("[0-9]+")
+
+; --- Mixed: standard ABNF + annotations ---
+declaration = @field(name) identifier @field(value) expression
+
+expression = identifier / number / binary-expression / %s"(" expression %s")"
+
+comment = @token(%s"//" @pattern("[^\\n]*"))
+
+string = %s"\"" *string-content %s"\""
