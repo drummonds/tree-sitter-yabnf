@@ -367,7 +367,7 @@
               },
               {
                 "type": "PATTERN",
-                "value": "[\\x20-\\x21\\x23-\\x7E]*"
+                "value": "[^\\x00-\\x1f\\x7f\"]*"
               },
               {
                 "type": "STRING",
@@ -388,7 +388,7 @@
               },
               {
                 "type": "PATTERN",
-                "value": "[\\x20-\\x21\\x23-\\x7E]*"
+                "value": "[^\\x00-\\x1f\\x7f\"]*"
               },
               {
                 "type": "STRING",
@@ -1003,7 +1003,7 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "\"[^\"]*\""
+            "value": "\"([^\"\\\\]|\\\\.)*\""
           },
           "named": true,
           "value": "pattern_value"

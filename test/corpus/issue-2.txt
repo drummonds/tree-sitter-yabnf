@@ -1,0 +1,100 @@
+===
+UTF-8 character in case-sensitive string
+===
+
+arrow = %s"→"
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (char_val)))))))
+
+===
+UTF-8 characters mixed with ASCII in alternatives
+===
+
+arrow = (%s"->" / %s"→" / %s">")
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (group
+              (alternation
+                (concatenation
+                  (repetition
+                    (element
+                      (char_val))))
+                (concatenation
+                  (repetition
+                    (element
+                      (char_val))))
+                (concatenation
+                  (repetition
+                    (element
+                      (char_val))))))))))))
+
+===
+Escaped double quotes in pattern annotation
+===
+
+description = @pattern("\"[^\"]*\"")
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (pattern_annotation
+                (pattern_value)))))))))
+
+===
+Escaped double quotes in pattern inside token annotation
+===
+
+option-key = @token(@pattern("\"[^\"]*\"") / @pattern("[a-z][a-z-]*"))
+
+---
+
+(source_file
+  (rule
+    (rulename)
+    (defined_as)
+    (alternation
+      (concatenation
+        (repetition
+          (element
+            (annotation
+              (token_annotation
+                (alternation
+                  (concatenation
+                    (repetition
+                      (element
+                        (annotation
+                          (pattern_annotation
+                            (pattern_value))))))
+                  (concatenation
+                    (repetition
+                      (element
+                        (annotation
+                          (pattern_annotation
+                            (pattern_value)))))))))))))))

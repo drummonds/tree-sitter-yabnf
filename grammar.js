@@ -70,8 +70,8 @@ module.exports = grammar({
     char_val: (_) =>
       token(
         choice(
-          seq(optional("%i"), '"', /[\x20-\x21\x23-\x7E]*/, '"'),
-          seq("%s", '"', /[\x20-\x21\x23-\x7E]*/, '"'),
+          seq(optional("%i"), '"', /[^\x00-\x1f\x7f"]*/, '"'),
+          seq("%s", '"', /[^\x00-\x1f\x7f"]*/, '"'),
         ),
       ),
 
@@ -196,7 +196,7 @@ module.exports = grammar({
 
     // @pattern("regex")
     pattern_annotation: ($) =>
-      seq("@pattern", "(", alias(/"[^"]*"/, $.pattern_value), ")"),
+      seq("@pattern", "(", alias(/"([^"\\]|\\.)*"/, $.pattern_value), ")"),
 
     // RFC 5234 Appendix B core rulenames — distinguished for highlighting
     core_rulename: (_) =>
